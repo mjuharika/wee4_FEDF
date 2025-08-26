@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-box {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .login-box input {
+            margin: 8px 0;
+            padding: 8px;
+            width: 200px;
+        }
+        .login-box input[type="submit"] {
+            background: #ec407a;
+            border: none;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .login-box input[type="submit"]:hover {
+            background: #d81b60;
+        }
+    </style>
+    <script>
+        function loginUser() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+            const storedUsername = localStorage.getItem("username");
+            const storedPassword = localStorage.getItem("password");
+
+            if (username === "" || password === "") {
+                alert("Enter both username and password.");
+                return false;
+            }
+            if (username === storedUsername && password === storedPassword) {
+                alert("Login successful!");
+                return true;
+            } else {
+                alert("Invalid credentials. Try again.");
+                return false;
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="login-box">
+        <h2>Login</h2>
+        <form onsubmit="return loginUser();">
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required><br><br>
+
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required><br><br>
+
+            <input type="submit" value="Login">
+        </form>
+    </div>
+</body>
+</html>
+
